@@ -177,6 +177,8 @@ An unobtrusive Javascript presentation framework.
 	* "cydran.clone.maxEvaluations": 50,
 	* "cydran.equals.maxEvaluations": 50,
 	* "cydran.production.enabled": false,
+
+	Not yet implemented but reserved for future use:
 	* "cydran.logging.trace.fullstack.color": "#00752d",
 	* "cydran.logging.trace.color": "#ff9400",
 	* "cydran.logging.debug.color": "#00752d",
