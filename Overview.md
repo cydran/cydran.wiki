@@ -76,7 +76,9 @@ An unobtrusive Javascript presentation framework.
 
 	* <a id="concept-scope-component"></a>``component``: a child scope object of [``module``](#concept-scope-module). All objects defined in both [``stage``](#concept-scope-stage) and [``module``](#concept-scope-module) scopes are available here because of inheritance.  As with the [``module``](#concept-scope-module) context, a new object placed in this scope with the same id/signature as defined in inherited contexts only overrides the named object within the imediate specific realm or context of this component. The [``stage``](#concept-scope-stage) and [``module``](#concept-scope-module) references to the the object signature and any external accessor remain without impact or effect beyond the immediate realm of activity.
 
-	Typical scoped object registration in Cydran occurs during instantiation of any particual scope context but may also occur at any point thereafter.  Stage scope registration may appear as follows:
+	Typical scoped object registration in Cydran occurs during instantiation of any particual scope context but may also occur at any point thereafter.
+	
+	Stage [``scope``](#concept-scope-stage) registration may appear as follows:
 
 		builder("body")
 			// logging
@@ -91,14 +93,22 @@ An unobtrusive Javascript presentation framework.
 			.build()
 			.start();
 
-			-- OR within a component --
+	Within module [``scope``](#concept-scope-module):
 
-			this.scope().add("somekey", (var1: any) => {
-				const abc = var1;
+			const scope: Scope = someModule.getScope();
+			scope.add("somekey", (var0?: any) => {
+				let retval: any = var0;
+				return retval;
+			});
+
+	Within comonent [``scope``](#concept-scope-component):
+
+			this.scope().add("somekey", (var0?: any) => {
+				const ret = var0;
 				return abc;
 			});
 
-	Registration of objects in the ``stage`` scope may also happen with the definition of capability:
+	Registration of objects in the [``stage``](#concept-scope-stage) scope may also happen with the definition of capability:
 
 		function scopeItemCapability(builder: StageBuilder) {
 			builder
@@ -117,7 +127,7 @@ An unobtrusive Javascript presentation framework.
 			.build()
 			.start();
 
-	Scoped utility occurs within a Cydran [component template](#concept-markup).  The following example uses the reference immediately above regarding the "upper" and "lower" objects established in the ``stage`` scope.
+	Utility of scoped objects/functions occurs within a Cydran [component template](#concept-markup).  The following example uses the reference immediately above regarding the "upper" and "lower" objects established in the [``stage``](#concept-scope-stage) scope.  Reference to a scoped object/function occurs with the first occurance found in ascending order from [``Component``](#concept-scope-component)->[``Module``](#concept-scope-module)->[``Stage``](#concept-scope-stage) contexts.
 
 			// within model
 			this.attributeX == "abc";
@@ -132,10 +142,14 @@ An unobtrusive Javascript presentation framework.
 			[[ lower(v().attributeY) ]] == abcde
 
 * <a id="concept-model"></a>***``Model``*** - A programatic representation of a Cydran [component](#concept-component).  Access to the [model](#exp-model) is granted through [template markup](#concept-markup), fully qualified/valid [expressions](#exp), and by the ``this`` keyword in a [programmatic](#concept-component-ex1) context.
+
 * <a id="concept-mvvm"></a>***[``Mvvm``](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel)*** - abstracted base model functional implementation for Cydran.  Mvvm instances are assigned to each [binding representation ](#concept-markup)in Cydran templates.  No direct/programatic access is allowed.
+
 * <a id="concept-elemmed"></a>***``ElementMediator``*** - functionality used by [Mvvm](#concept-mvvm) to reflect desired changes in the DOM.  Element mediators are the means of behavioral encapsulation and extension without alteration of the framework internals. An example might be to include markdown as part of a [component](#concept-component).
+
 * <a id="concept-modmed"></a>***``ModelMediator``*** - functionality used by [Mvvm](#concept-mvvm) to reflect desired changes in the [model](#concept-model) of the Cydran [component](#concept-component)
-* <a id="concept-digest"></a>***``Digest``*** - process by which both the [ModelMediators](#concept-modmed) and [ElementMediators](#concept-elemed) synchronize the correct specified objects and/or values with each other to be refelcted in the [UI/UX](#concept-markup) of the application.  Digests occur as specific Cydran lifecycle events and methods are invoked.  A digest cycle can be invoked deliberately from a Cydran component, but should only be done with care and understanding of the ramifcations.
+
+* <a id="concept-digest"></a>***``Digest``*** - process by which both the [ModelMediators](#concept-modmed) and [ElementMediators](#concept-elemmed) synchronize the correct specified objects and/or values with each other to be refelcted in the [UI/UX](#concept-markup) of the application.  Digests occur as specific Cydran lifecycle events and methods are invoked.  A digest cycle can be invoked deliberately from a Cydran component, but should only be done with care and understanding of the ramifcations.
 
 		// Inside of a Cydran component
 		public someMethod() {
@@ -198,8 +212,8 @@ An unobtrusive Javascript presentation framework.
 		<!-- some_template2.html -->
 		<html>
 			<body>
-				<!-- other markup here -->
-				<script pfx:component="zyx"></script>
+				<!-- populate a region with default component and possibly a value the component can consume -->
+				<script type="cydran/region" [pfx:component="zyx"] [pfx:value="(m()|v()).value"]></script>
 			</body>
 
 			<template id="something">
@@ -227,13 +241,14 @@ An unobtrusive Javascript presentation framework.
 			</div>
 		</div>
 
-	It is the responsiblity of the developer to retrieve and provide the string representation of the template unless directly represented in a pfx:each scenario:
+	It is the responsiblity of the developer to retrieve and provide the string representation of the template or the HTMLElement reference unless directly represented in a pfx:each scenario:
 
 		// Template Access Methodologies
 		* const TEMPLATE = document.querySelector("template[id=name]").innerHTML;
 		* const TEMPLATE = "<div>[more markup here]</div>";
 		* const TEMPLATE = doJavascriptCallThatReturnsString();
-	***<span style="color: red;">When referencing a component as the root element in a Cydran pfx:each context, the finished markup of the represented component <span style="text-decoration: underline; color: black;">MUST</span> conform to the supported markup grammar of the target browser or device or there may be adverse behaviors. </span>***
+		* const TEMPLATE = doJavascriptCallThatReturnsHTMLElement();
+	***<span style="color: red;">When referencing a component as the root element in a Cydran pfx:each context, the finished markup of the represented component <span style="text-decoration: underline; color: black;">MUST</span> conform to the supported markup grammar of the target browser/device or there may be adverse behaviors. </span>***
 	See <a href="https://www.w3.org/TR/html52/syntax.html#foster-parenting" target="_new">documentation</a> on the specifics of why/when this "foster parenting" occurs.
 
 		<!-- component template representation -->
@@ -252,28 +267,29 @@ An unobtrusive Javascript presentation framework.
 		<table>
 			<!-- div tags not allowed here -->		</table>
 
-* <a id="concept-reserved"></a>***``reserved words``*** - limited, but specific in nature and function.  There are technically only three (3) reserved words used in a Cydran context but extends to five (5) if including a method call on the Cydran Component interface contract and the event variable reference:
+* <a id="concept-reserved"></a>***``reserved words``*** - limited and specific in nature and function.  There are only four (4) reserved words used in a Cydran context but extends to six (6) if including two (2) method calls on the Cydran Component interface contract:
 
-	* <a id="conres-apply"></a>``$apply()`` - Similar in name to the Javascript ``Object`` type and ``apply`` method. Notwithstanding, special consideration is provided to the requirements of the Cydran [lifecycle](#lifecycle). This is for use in more advanced scenarios of custom component or mediator development.
+	* <a id="conres-apply"></a>``$apply()`` - Similar in name to the Javascript ``Object.apply()`` method. Notwithstanding, special consideration is provided to the requirements of the Cydran [lifecycle](#lifecycle). This is for use in more advanced scenarios of custom component or mediator development.
 
 			// inside a Cydran component method
 			// this.$apply(fn: Function, []: any);
 			this.$apply(() => { }, []);
 
-	* <a id="conres-dispose"></a>``$dispose()`` - Method signature indicating to Cydran that additional clean up is to occur before disposal of Component or plain JS object previously registered with Cydran.
+	* <a id="conres-dispose"></a>``$dispose()`` - Method signature indicating to Cydran that additional cleanup is to occur before disposal of Component or plain JS object previously registered with Cydran.
 
 	* <a id="conres-event"></a>``$event`` - Reference to the raw Javascript event object defined in any Cydran template [on[event]](#concept-events) attribute definition.  The $event represents the raw JS "click" event when invoked in the example below.
 
 			<button c:onclick="m().someMethod($event)">
 
-	* <a id="conres-index"></a>``$index`` - Reference to the index position in a predicate for filtering and pagination in a repeated Cydran structure.
+	* <a id="conres-index"></a>``$index`` - Reference to the argument index order position value in a predicate for filtering and pagination in a repeated Cydran structure.
 
-			.withPredicate("$index >= p(0)
-			&& $index < p(1)", "m().value0", "m().value1")
+			.withPredicate("$index >= p(0) && $index < p(1)", "m().value0", "m().value1")
 
 	* <a id="conres-prop"></a>``$prop`` - Environment parameter injection
 
-			.withPrototype("key", <Object>, ["$prop:key_value"]).  The associated class will need to allow/account for a constructor argument to utilize the injected value.
+			.withPrototype("key", <Object>, ["$prop:key_value"]).
+			
+			The associated class will need to allow/account for a constructor argument to utilize the injected value.
 
 	* <a id="conres-stage"></a>``$stage`` - Reserved key name to the Stage reference of the Cydran instance.  Also referenced in the Ids object of Cydran.
 
@@ -283,34 +299,34 @@ An unobtrusive Javascript presentation framework.
 			const stage:Stage = this.get<Stage>(Ids.STAGE);
 
 
-## <a id="concept-prefix"></a>[Prefix](#concept-markup)
+## <a id="concept-prefix"></a>[Cydran Prefix/Namespace](#concept-markup)
 #### *The default namespace declaration in Cydran based HTML templates is "c:".*
 
 This may be overridden through the use of ``ComponentConfig.withPrefix(prefix: string)`` but is not recommended without a full understanding of the ramifications and side-effects of doing so.  This documentation will <span style="color: red;">***NOT***</span> detail those particular issues.  Documentation references will show ``pfx:`` in examples with an implied and clear reference to the internal default Cydran prefix declaration.
 
-All Cydran attribute uses are referrant to the declared namespace of the originating component; defaulting to the originating Cydran internal namespace, unless explicitly specified otherwise.  Third party and unofficial components may use the default namespace as long as all component identifiers are unique and distinctive from reserved names and identifiers within Cydran.  <span style="color: red;">***Attempting to use a Cydran reserved identifier for 3rd party components will result in an Error produced within Cydran while logged to the console, and the registration and use of the component disallowed.***</span> It is important to note that reserved identifiers are, by design and intent, uncomomn in their formulation and should not present any difficulty to 3rd party developers in their respective coding activities.
+All Cydran attribute uses are referrant to the declared namespace of the originating component; defaulting to the originating Cydran internal namespace, unless explicitly specified otherwise.  Third party and unofficial components may use the default namespace as long as all component identifiers are unique and distinctive from reserved names and identifiers within Cydran.  <span style="color: red;">***Attempting to use a Cydran reserved identifier for 3rd party components will result in an Error produced within Cydran while logged to the console, and the registration and use of the component disallowed.***</span> Reserved identifiers are, by design and intent, uncomomn in their formulation and should not present any difficulty to 3rd party developers in their respective coding activities.
 
 ## <a id="concept-tags">[Cydran HTML Tags](#concept-markup)</a>
 There is only one (1) markup/html tag that Cyran has any particular interest in aside from normal DOM operations of the browser.
 
-* <a id="#tag-script"></a>``<script>`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#element-attrdef-script-type" target="_new">" ...allow(s) authors to add interactivity to their documents" with a special emphasis on the ``type`` </a>attribute to indicate the provenance and purpose of the specified functionality.  The specific attribute value understood and used by Cydran is ``cydran/region`` .
+* <a id="#tag-script"></a>``<script>`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#element-attrdef-script-type" target="_new">" ...allow(s) authors to add interactivity to their documents" with a special emphasis on the ``type`` </a>attribute to indicate the provenance and purpose of the specified functionality.  The specific custome mime-type used by Cydran is ``cydran/region``.  Additonal mime-types may also be incorporated at a later date.
 
-		<script type="cydran/region" ></script>
+		<script type="cydran/region" ...></script>
 
 	Setting the ``type`` attribute to a specific value other than known and registered mime-types "means that the script is a data block, which is not processed. None of the script attributes (except type itself) have any effect on data blocks".
 		<script pfx:type="cydran/region" ...></script>
 
-	While data block attributes are stated as 'ignored' by the standard, additonal meaningful atttributes on the ``<script>`` tag with a ``cydran/region`` type have significance for Cydran:
+	While data block attributes are stated as 'ignored' by the HTML standard for rendering or operational purposes, they are not disallowed and are still recognized as part of the DOM. The ``<script>`` tag with a ``cydran/region`` type requires custom attribute references for Cydran to function properly:
 
-	* ``pfx:name`` - indicates a declared and known mutable/changable region of the DOM within the scope and control of the Cydran framework
-	* ``pfx:component`` - key value of a registered Cydran component to be injected as the functional representation of the visual representation of the model
-	* ``pfx:value`` - model value reference assigned for use in the declared region/component space for consumption by the component
-	* ``pfx:module`` - module to which the region is part of
-	* ``pfx:lock`` - indicate whether the component is replaceable.
+	* ``pfx:name`` - indicates a declared and known mutable/changable region of the DOM within the scope and control of the Cydran framework.
+	* ``pfx:component`` - a key value of a registered Cydran component to be injected as the visual/functional representation of the model.  Without this attribute, the node is considered a Cydran region.
+	* ``pfx:value`` - optional attribute of the model value reference assignment in the declared region/component space for component consumption.
+	* ``pfx:module`` - optional attribute with an explicit name value of the desired Cydran module association.
+	* ``pfx:lock`` - optional attribute to indicate whether the component is replaceable.  Default is ``false``.
 
-	The ``pfx:name`` or ``pfx:component`` attribute are requred but are NOT mutually exclusive in their use. The ``pfx:value`` attribute is optional but may be needed for proper data binding within the Cydran context.  If not supplied, the ``pfx:module`` is implied to be the default module.
+	Either ``pfx:name`` or ``pfx:component`` attributes are required but are NOT mutually exclusive in their use. The ``pfx:value`` attribute is optional but may be needed for proper data binding within the Cydran context.  The ``pfx:module`` attribute value is implied to be the default module unless otherwise provided with a discreet name of an existing registered Cydran module.
 
-* ``<template>`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#the-template-element" target="_new"> "...used to declare fragments of HTML that can be cloned and inserted in the document by script."</a> Utilization within Cydran is to provide for visual representation of a Cydran component within two specific scenarios.
+* ``<template> HTML tags`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#the-template-element" target="_new"> "...used to declare fragments of HTML that can be cloned and inserted in the document by script."</a> Utilization within Cydran is to provide for visual representation of a Cydran component within two specific scenarios.
 	* Isolated template for use in a named component
 	* Inline representation of a Cydran ``pfx:each`` item representation with an anonymous component OR bookmark for a named component in the same place.
 
@@ -323,7 +339,16 @@ There is only one (1) markup/html tag that Cyran has any particular interest in 
 		See the Cydran [pfx:each section](#exp-each) for more info.
 
 ## <a id="concept-attribute">[Cydran HTML Attributes](#concept-markup)</a>
-All Cydran attribute values are evaluated as expression of work in a "truthy" context of the attribute value.  The are provided to describe additional functionality for the Cydran component.  The attributes stipulated in this document are "core" and part of Cydran.  There exist 4 primary types of attributes:
+All [Cydran attribute](#core-attributes) values are evaluated as expressions of work in a "truthy" return context of the attribute value.
+
+Additional custom behavior and functionality can be defined through the development and use of custom [model](#concept-elemmed) and [element](#concept-modmed) mediators.
+* <a id="exp-custom"></a>***``pfx:[custom]``*** - use of custom [ElementMediator](#concept-elemmed) functionality is availble by extending the Cydran ElementMediator.
+
+		<div pfx:markdown="m().mdvalue"></div>
+		// or
+		<div pfx:md="m().mdvalue"></div>
+
+There exist 4 primary types of attributes:
 
 * invokable statement
 
@@ -353,19 +378,15 @@ All Cydran attribute values are evaluated as expression of work in a "truthy" co
 		// code in markup
 		<input type="text" pfx:model="m().modelAttributeName">
 
-Additional custom behavior and functionality can be defined through the development and use of custom [model](#concept-elemmed) and [element](#concept-modmed) mediators.
+<a id="core-attributes"></a>The attributes stipulated in this document are "core" and part of Cydran:
 
-* <a id="exp-custom"></a>***``pfx:[custom]``*** - use of custom [ElementMediator](#concept-elemmed) functionality is availble by extending the Cydran ElementMediator.
-
-		<div pfx:markdown="m().mdvalue"></div>
-
-* <a id="exp-on"></a>***``pfx:on[event]``*** - support of any/all event types is determined by the hardware and browser of the runtime platform. Access to the [raw Javascript event](#concept-reserved) is available through explicit argument or reference.
+* <a id="exp-on"></a>***``pfx:on[event]``*** - support of any/all event types as determined/declared by the hardware and browser of the runtime platform. Access to the [raw Javascript event](#conres-event) is available through explicit argument reference.
 
 		<input type="text" pfx:onblur="m().doWork()" value="{{m().variable}}"></input>
 		<!-- or -->
 		<a pfx:onclick="m().doWork($event)">Some Link</a>
 
-* <a id="exp-id"></a>***``pfx:id``*** - creates a programatic reference to the HTML element the attribute is attached to in a component scoped map for later use inside component logic to help avoid messy or expensive DOM traversals later in the component [lifecycle](#lifecycle).
+* <a id="exp-id"></a>***``pfx:id``*** - creates a programatic reference to the HTML element the attribute is attached to in a component scoped map for later use/reference inside component logic avoiding messy or expensive DOM traversals during the component [lifecycle](#lifecycle).
 
 		<input type="text" pfx::model="{{m().address.lastName}}" pfx:id="lastName" />
 
@@ -375,79 +396,48 @@ Additional custom behavior and functionality can be defined through the developm
 			this.forElement("lastName").focus();
     	}
 
-* <a id="exp-checked"></a>***``pfx:checked``*** - Will the form element (usually radio or checkbox) express a checked status
+* <a id="exp-checked"></a>***``pfx:checked``*** - The form element (either radio or checkbox) shall express a checked status
 
 		<input type="checkbox"
 			pfx:checked="!m().lineEditable"
 			pfx:onchange="m().toggleLineEditable()" />
 
-* <a id="exp-class"></a>***``pfx:class``*** - The named class (ie. populated) will be added to the HTML "class" attribute if the expression (ie. m().items.length > 0) evaluates "truthy"
+* <a id="exp-class"></a>***``pfx:class``*** - The named CSS class (i.e. populated) will be added to the HTMLElement "class" attribute if the expression (i.e. m().items.length > 0) evaluates "truthy"
 
 		<ul pfx:class="{populated: m().items.length > 0}"></ul>
 
-* <a id="exp-class"></a>***``pfx:enabled``*** - HTML "enabled" boolean attribute added or removed based on expression evaluation
+* <a id="exp-enabled"></a>***``pfx:enabled``*** - HTMLElement "enabled" boolean attribute expressed or removed by expression evaluation
 
 		<button pfx:onclick="m().load()" pfx:enabled="!m().loading">Run</button>
-* <a id="exp-class"></a>***``pfx:readonly``*** -
+
+* <a id="exp-class"></a>***``pfx:readonly``*** - HTMLElement "readonly" boolean attribute expressed or removed by expression evaluation
 
 		<input type="text"
 			pfx:readonly="!m().lineEditable"
 			pfx:model="m().address.postalCode" />
-* <a id="exp-style"></a>***``pfx:style``*** - CSS style as expressed in evaluated expression inserted into local HTML "style" attribute.
+
+* <a id="exp-style"></a>***``pfx:style``*** - CSS style representation as expressed through provided expression and merged into associated HTMLElement "style" attribute.
 
 		<div class="container column"
 			pfx:style="{border: '1px solid', borderColor: m().color}"></div>
+
 * <a id="exp-forcefocus"></a>***``pfx:force-focus``*** - force focus on a specific DOM element.
 
 		<input type="text" pfx:force-focus="m().focusForced">
-* <a id="exp-model"></a>***``pfx:model``*** - Any modification of the value of the input type will be propagated to the model and visa versa.  Model representations with more than one possible value, such as a multi-select list, should be represented as an Array object.  (See [``pfx:each``](#exp-each) and [``item``](#exp-value))
+
+* <a id="exp-model"></a>***``pfx:model``*** - Binding representation of the model to the presentation.  Any modification of the value representation of the input type will be propagated to the model and visa versa.  Representations with more than one possible value, such as a multi-select list, should be represented as an Array object.  (See [``pfx:each``](#exp-each) and [``item``](#exp-value))
 
 		<input type="text" pfx:model="m().post.title" />
 
-* <a id="exp-hidden"></a>***``pfx:hidden``*** - The parent node will be marked "hidden" (html boolean attribute) based on the evaluation of the attribute value.
+* <a id="exp-hidden"></a>***``pfx:hidden``*** - HTMLElement "hidden" boolean attribute expressed or removed by expression evaluation
 
 		<span pfx:hidden="m().name.nick.length > 0">{{m().name.nick}}<br /></span>
 
-* <a id="exp-if"></a>***``pfx:if``*** - Certain user stories may express requirements that exceed the capability of default HTML visble or hidden attributes.  Removal of a node from the DOM may be desireable while maintaining a reference/bookmark to desired location of placement if circumstances change.
+* <a id="exp-if"></a>***``pfx:if``*** - Specific use cases may express requirements that exceed the capability of the default HTMLElement hidden attribute.  Removal of a node from the DOM may be desireable while maintaining a reference/bookmark to desired location of placement if circumstances change.
 
 		<div pfx:if="!m().hideImage"><img src="pathtoimg.jpg" /></div>
 
-* <a id="exp-each"></a>***``pfx:each``*** - Repeating Cydran stuctures can be expressed with keyword and expresive structure.  The primary structure utilized is with the ``<template>`` tag with an attribute ``type`` of "item".  The various template types are comprised of:
-
-	* ``empty`` - what displays when the source list is empty or null
-	* ``first`` - what will go first in the list of items that is not part of the list, such as a null value placeholder
-	* ``item`` - representation of each item in the list
-	* ``after`` - the other end of the represented list opposing 'first' or as 'after all is done'
-	* ``alt`` - use this template representation contingent on truthiness of expression
-
-	Additional supported attributes on the ``<template>`` element used in a Cydran context are:
-
-	* ``pfx:component``- optional, referencing a Cydran component to be injected.  If the attribute is utilized and there is content in between the ``<template>`` tags, Cydran WILL throw an Error.  No use of this attribute implies the template representation for an anonymous Cydran component is expressed and should be utilized, also resulting in a thrown Error if not provided.
-
-			<template pfx:component="xyz" pfx:value="v()" pfx:type="item"></template>
-				<!-- OR -->
-			<template pfx:value="v()" pfx:type="item">
-				<div>
-					<!-- additional markup -->
-				</div>
-			</template>
-				<!-- NOT BOTH / Mutual Exclusivity -->
-
-	* ``pfx:value`` - optional, typically the current interative value in the sequence is injected but an explicit or modified value may be specified by expression/functional reference.  May be used in combination with/without the ``component`` attribute.
-
-	Template content <span style="color: red;">**must**</span> have a single top level HTML element or be declared as a placeholder to a known component.
-
-		<select pfx:each="m().items"
-			pfx:each:mode="none|generated|expression"
-			pfx:model="m().selectedDropdownOption">
-			<template pfx:type="empty" pfx:component="disabledOption"></template>
-			<template pfx:type="first">
-				<option disabled selected>Select One...</option>
-			</template>
-			<template pfx:type="item">
-				<option value="{{v().id}}">{{v().title}}</option>
-			</template>
-		</select>
+* <a id="exp-each"></a>***``pfx:each``*** - Repeating Cydran stuctures (arrays) can be expressed with keyword and expresive structure.  
 
 	* <a id="exp-each-mode"></a>***``pfx:each:mode``*** - **Required** [each](#exp-each) attribute indicating the each identity strategy of list elements as indicated by reserved word:
 		* <a id="exp-each-mode-none"></a>***``none``***: The repeat item data source context is assumed to have an ``id`` attribute with a unique value.  Any context lacking the ``id`` field will log an Error but continue to render unless otherwise specified with an [``pfx:each:idkey``](#exp-each-idkey) attribute.  Such a circumstance may produce unexpected behaviors in the [``pfx:each``](#exp-each) render portion of the component and other adverse artifacts.  Use of [``pfx:each:idkey``](#exp-each-idkey) will cause the name ``id`` field reference to be used instead.
@@ -479,6 +469,44 @@ Additional custom behavior and functionality can be defined through the developm
 				<!-- ... -->
 			</select>
 
+	The ``<template>`` tag with an attribute ``pfx:type="item"`` forms the basis of ``pfx:each`` item representation.  Template representation for a list/array item is composed as an anonymous Cydran component with its presentation expressed between ``<template>`` tags. A lack of any content representation will cause an Error to be thrown unless the ``pfx:component`` attribute is utilized as a placeholder for a named component. In such a circumstance, an Error will be thrown if content does exist between the ``<template>`` tags.
+	
+	Five (5) template types describe the basis of the ``pfx:each`` structure:
+
+	* ``empty`` - to be rendered/displayed when the source list/array is empty or null
+	* ``first`` - representing metadata or object not part of the bound list/array in context of 'before any items'.  There may exist multiple ``first`` templates and will be presented in order of declaration.
+	* ``item`` - default representation of each item in the list/array after ``alt`` template expression evaluations.
+	* ``after`` - the tail end of the represented list/array opposing ``first`` or as 'after all is done'.  There may exist multiple ``after`` templates and will be presented in order of declaration.
+	* ``alt`` - representation is contingent on truthiness of expression as an alternative to the default of the ``item`` template type.  First matching ``pfx:test`` expression in order of declaration is used before ``item`` template selected as the default.
+
+	Additional supported attributes on the ``<template>`` element used in a [``pfx:each``](#exp-each) context are:
+
+	* ``pfx:component``- optional, referencing a Cydran component to be injected in lieu of the content of the ``<template>`` tag.  If the attribute is utilized and there exists content between the ``<template>`` tags, Cydran WILL throw an Error.
+
+	* ``pfx:value`` - optional, typically the current iterative value in the list/array sequence is injected but an explicit or modified value may be specified by expression/functional reference.  May be used in combination with/without the ``pfx:component`` attribute.
+
+	* ``pfx:test`` - unless ``pfx:type="alt"`` is present this attribute is optional/ignored.  It will contain a standard expression for use in conjunction with a ``pfx:type="alt"`` template.
+
+			<template pfx:type="alt" pfx:test="v().test == true"></template>
+	
+	<span style="color: red;">**KEY WARNING**</span>: ``<template>`` tag content representation <span style="color: red;">**must**</span> have a single root level HTMLElement representation - excluding the presence of comments.  Either the immediate content representation or the component visualization representation MUST result in a single root HTMLElement declaration.
+
+			<!-- One or the other - not both / Mutual Exclusivity Requirement -->
+
+			<template pfx:component="xyz" pfx:value="v()" pfx:type="item">
+				<!-- only comments allowed here and xyz component's template must have a single HTMLElement root -->
+			</template>
+
+			<!-- OR -->
+
+			<template pfx:value="v()" pfx:type="item">
+				<!-- DIV tag is the single root -->
+				<div>
+					<hr />
+					<!-- additional markup -->
+				</div>
+			</template>
+
 ## <a id="exp">[Expressions](#concept-markup)</a>
 An expression in Cydran <span style="color: red;">**is**</span> any valid Javascript expression that results in a value, object field reference, or functional invocation. The Javascript ``strict`` keyword is universally utilized and enforced.  Cydran expressions are used in specific [element mediators](#concept-elemmed) and within [curly brace](#exp-dynamic-anonymous) and [box bracket](#exp-onetime-anonymous) contexts.
 
@@ -502,10 +530,14 @@ An expression in Cydran <span style="color: red;">**is**</span> any valid Javasc
 * <a id="exp-dynamic-anonymous"></a>``{{}}`` (double brace bracket) - anonymous reference in a Cydran [template](#concept-markup) containing a valid Javascript (JS) expression with the expectation of a return value to be represented in the visible render of the active [component](#concept-component)... it participates in the digest cycle.
 
 		<div>{{ m().data.value1 }}</div>
+		<!-- or -->
+		<div id="{{ m().data.value1 }}"></div>
 
 * <a id="exp-onetime-anonymous"></a>``[[]]`` (double box bracket) - same as the [double brace bracket](#exp-dynamic-anonymous) expression with a singular distinction of NOT participating in the Cydran [digest](#concept-digest) cycle once rendered.  It is a "one and done" kind of operation.  This is intended for "read-only" kinds of operations where a value change representation does not occur, is not needed, or undesired in the represented context.
 
-		<label for="id">[[ i18n(m().labelValue) ]]</label>
+		<label for="[[ m().id ]]">{{ i18n(m().labelValue) }}</label>
+		<!-- or -->
+		<div id="[[ m().id ]]">some content here...</id>
 
 ## <a id="lifecycle">Lifecycle Events</a>
 * Parent
