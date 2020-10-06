@@ -200,7 +200,7 @@ An unobtrusive Javascript presentation framework.
 	* "cydran.logging.warn.color": "#ff9400"
 
 
-* <a id="concept-markup"></a>***``templates``*** are the visual representation of a Cydran [component](#concept-component).  Templates must be represented as strings containing valid HTML, including Cydran [tags](#concept-tags) and [expression](#exp) declarations, at the time of component instantiation with a single restriction that the template representation have one (1) root node/element.  Comment nodes will be ignored.  Cydran HTML component representations can even be nested within a Cydran [repeat structure](#exp-each), but must conform to the same rule of one (1) root node per defined template with comments being ignored.
+* <a id="concept-markup"></a>***``templates``*** are the visual representation of a Cydran [component](#concept-component).  Templates must be represented as strings containing valid HTML, including Cydran [tags](#concept-tags) and [expression](#exp) declarations ***OR*** as an already extant HTMLElement reference at the time of component instantiation. A single restriction is imposed that the template representation have only one (1) root node/element.  Comment nodes, such as ``<!-- comment -->``, are allowed as the exception and will not cause issue.  Cydran HTML component representations can even be nested within a Cydran [repeat structure](#exp-each), but must conform to the same rule of one (1) root node per defined template.
 
 		<!-- some_template1.html -->
 		<div>
