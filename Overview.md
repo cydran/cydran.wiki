@@ -48,7 +48,7 @@ An unobtrusive Javascript presentation framework.
 		module.registerPrototype("<svc_identifier>", SomeObjOrRef);
 		module.associate(SomeObjOrRef);
 
-* <a id="concept-component"></a>***``Component``*** - Cydran components are intended to be declarative, non-conflicting units of UI/UX functionality that will ***NOT*** produce any unintended side-effects; a functionally practical "black box". Components are default participatory members of the Cydran [PubSub](#concept-pubsub) framework and inherit the same [method signatures](#concept-pubsub-msg-ex1) by default.
+* <a id="concept-component"></a>***``Component``*** - Cydran components are intended to be declarative, non-conflicting units of UI/UX functionality that will ***NOT*** produce any unintended side-effects; a functionally practical "black box". Components are default participatory members of the Cydran [PubSub](#concept-pubsub) framework and express the same [PubSub method signatures](#concept-pubsub-msg-ex1) by default.
 
 	<a id="concept-component-ex1"></a>
 
