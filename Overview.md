@@ -1,4 +1,4 @@
-# <a id="entrytitle">[Cydran](https://github.com/cydran/cydran)</a>
+# <a href="https://github.com/cydran/cydran">Cydran</a>
 An unobtrusive Javascript presentation framework.
 
 ## Heads-Up
