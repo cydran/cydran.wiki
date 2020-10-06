@@ -314,7 +314,6 @@ There is only one (1) markup/html tag that Cyran has any particular interest in 
 		<script type="cydran/region" ...></script>
 
 	Setting the ``type`` attribute to a specific value other than known and registered mime-types "means that the script is a data block, which is not processed. None of the script attributes (except type itself) have any effect on data blocks".
-		<script pfx:type="cydran/region" ...></script>
 
 	While data block attributes are stated as 'ignored' by the HTML standard for rendering or operational purposes, they are not disallowed and ARE recognized as part of the DOM as long as they conform to the base rules of attributes. The ``<script>`` tag with a ``cydran/region`` type requires custom attribute references for Cydran to function properly:
 
