@@ -101,7 +101,7 @@ An unobtrusive Javascript presentation framework.
 				return retval;
 			});
 
-	Within comonent [``scope``](#concept-scope-component):
+	Within component [``scope``](#concept-scope-component):
 
 			this.scope().add("somekey", (var0?: any) => {
 				const ret = var0;
