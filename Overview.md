@@ -309,14 +309,14 @@ All Cydran attribute uses are referrant to the declared namespace of the origina
 ## <a id="concept-tags">[Cydran HTML Tags](#concept-markup)</a>
 There is only one (1) markup/html tag that Cyran has any particular interest in aside from normal DOM operations of the browser.
 
-* <a id="#tag-script"></a>``<script>`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#element-attrdef-script-type" target="_new">" ...allow(s) authors to add interactivity to their documents" with a special emphasis on the ``type`` </a>attribute to indicate the provenance and purpose of the specified functionality.  The specific custome mime-type used by Cydran is ``cydran/region``.  Additonal mime-types may also be incorporated at a later date.
+* <a id="#tag-script"></a>``<script>`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#element-attrdef-script-type" target="_new">" ...allow(s) authors to add interactivity to their documents"</a> with a special emphasis on the ``type`` attribute indicating both provenance and purpose by use of a custom mime-type. "Authors must use a valid MIME type that is not a JavaScript MIME type to denote data blocks".  Cydran uses ``cydran/region``. Cydran may incorporate additional mime-types at a later date using a ``cydran/<something>`` pattern to denote declared functionality.
 
 		<script type="cydran/region" ...></script>
 
 	Setting the ``type`` attribute to a specific value other than known and registered mime-types "means that the script is a data block, which is not processed. None of the script attributes (except type itself) have any effect on data blocks".
 		<script pfx:type="cydran/region" ...></script>
 
-	While data block attributes are stated as 'ignored' by the HTML standard for rendering or operational purposes, they are not disallowed and are still recognized as part of the DOM. The ``<script>`` tag with a ``cydran/region`` type requires custom attribute references for Cydran to function properly:
+	While data block attributes are stated as 'ignored' by the HTML standard for rendering or operational purposes, they are not disallowed and ARE recognized as part of the DOM as long as they conform to the base rules of attributes. The ``<script>`` tag with a ``cydran/region`` type requires custom attribute references for Cydran to function properly:
 
 	* ``pfx:name`` - indicates a declared and known mutable/changable region of the DOM within the scope and control of the Cydran framework.
 	* ``pfx:component`` - a key value of a registered Cydran component to be injected as the visual/functional representation of the model.  Without this attribute, the node is considered a Cydran region.
@@ -326,7 +326,7 @@ There is only one (1) markup/html tag that Cyran has any particular interest in 
 
 	Either ``pfx:name`` or ``pfx:component`` attributes are required but are NOT mutually exclusive in their use. The ``pfx:value`` attribute is optional but may be needed for proper data binding within the Cydran context.  The ``pfx:module`` attribute value is implied to be the default module unless otherwise provided with a discreet name of an existing registered Cydran module.
 
-* ``<template> HTML tags`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#the-template-element" target="_new"> "...used to declare fragments of HTML that can be cloned and inserted in the document by script."</a> Utilization within Cydran is to provide for visual representation of a Cydran component within two specific scenarios.
+* ``<template> HTML tags`` <a href="https://www.w3.org/TR/html52/semantics-scripting.html#the-template-element" target="_new"> are "...used to declare fragments of HTML that can be cloned and inserted in the document by script."</a> Utilization within Cydran is to provide for visual representation of a Cydran component within two specific scenarios:
 	* Isolated template for use in a named component
 	* Inline representation of a Cydran ``pfx:each`` item representation with an anonymous component OR bookmark for a named component in the same place.
 
@@ -339,10 +339,11 @@ There is only one (1) markup/html tag that Cyran has any particular interest in 
 		See the Cydran [pfx:each section](#exp-each) for more info.
 
 ## <a id="concept-attribute">[Cydran HTML Attributes](#concept-markup)</a>
-All [Cydran attribute](#core-attributes) values are evaluated as expressions of work in a "truthy" return context of the attribute value.
+All [Cydran attribute](#core-attributes) values are evaluated as expressions of work in a "truthy" return evalution context of the attribute value.
 
-Additional custom behavior and functionality can be defined through the development and use of custom [model](#concept-elemmed) and [element](#concept-modmed) mediators.
-* <a id="exp-custom"></a>***``pfx:[custom]``*** - use of custom [ElementMediator](#concept-elemmed) functionality is availble by extending the Cydran ElementMediator.
+Additional custom behavior and functionality can be defined through the development and use of custom [model mediators](#concept-elemmed) and [element mediators](#concept-modmed).
+
+* <a id="exp-custom"></a>***``pfx:[custom]``*** - use of custom [ElementMediator](#concept-elemmed) functionality is availble by extending the Cydran ElementMediator class.
 
 		<div pfx:markdown="m().mdvalue"></div>
 		// or
