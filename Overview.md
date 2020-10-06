@@ -1,4 +1,4 @@
-# <a href="https://github.com/cydran/cydran">Cydran</a>
+# <a href="https://github.com/cydran/cydran" target="_new" id="top">Cydran</a>
 An unobtrusive Javascript presentation framework.
 
 ## Heads-Up
