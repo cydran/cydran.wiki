@@ -2,12 +2,13 @@
 An unobtrusive Javascript presentation framework.
 
 ## Heads-Up
-<img src="./img/recipie.svg" width="18" style="background-color: #fff"> A "recipie" icon indicates a link to more expansive or recipie-based approaches to various Cydran principles or concepts.  Code examples in this documentation are based in <a href="https://www.typescriptlang.org" target="_new">Typescript</a> and pure Jasvascript - version <a href="https://en.wikipedia.org/wiki/ECMAScript#5th_Edition" target="_new">ES5</a> or more current.  There are uses of terminology common to web development - such as DOM (document object model) - included in this documentation and is assumed to be understood.  Such term definitions not explictly defined are easility available from many online/public sources.
+<img src="./img/recipie.svg" width="18" style="background-color: #fff"> A "recipie" icon indicates a link to more expansive or recipie-based approaches to various Cydran principles or concepts.  Code examples in this documentation are based in <a href="https://www.typescriptlang.org" target="_new">Typescript</a> and pure Javascript - version <a href="https://en.wikipedia.org/wiki/ECMAScript#5th_Edition" target="_new">ES5</a> or more current.  There are uses of terminology common to web development - such as DOM (document object model) - included in this documentation and is assumed to be understood.  Such term definitions not explictly defined are easility available from many online/public sources.
 
 ## Concepts
 * <a id="concept-pubsub"></a>***``PubSub``*** - scoped ([stage](#concept-stage), [module](#concept-module), [component](#concept-component)) inter-process publication/subscription communication channels for both Cydran and custom non-Cydran based objects.  References to the PubSub object are singleton/static in nature. PubSub is always accessible by default in Cydran [components - (see the constructor)](#concept-component-ex1).  Explicit access to PubSub is allowed to 3rd party/external/custom scripts facilitating integration needs and scenarios. Management of the PubSub resource requires non-Cydran participants to know how to [clean up](#conres-dispose) after themselves to remove any static references that may have been created through PubSub.enableGlobal() method calls.  Examples of PubSub use include:
 <a id="concept-pubsub-msg-ex1"></a>
 
+```typescript
 		// listening for direct messages
 		this.on("messageType").invoke(expression);
 		
@@ -22,6 +23,7 @@ An unobtrusive Javascript presentation framework.
 
 		// broadcast a message in the Cydran global scope
 		this.broadcastGlobally("channelName", "messageType", somePayLoad);
+```
 
 * <a id="concept-stage"></a>***``Stage``*** - a Cydran area of work/influence identified by a CSS selector expression within the DOM. Stage is the root representation of a Cydran instance\play.  Content on the ``stage`` is expressed through the use of Cydran [components](#concept-component), much like actors in a play.  See ``this.setComponent(new CydranComponent()`` below.  A Cydran stage is created through the use of a builder pattern using a static instance reference of the StageBuilder, known generally as ``builder``.
 
