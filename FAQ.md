@@ -1,7 +1,7 @@
 Does Cydran's name have any special meaning?
 > Cydran is Welch for "component", [1. a constituent part; element; ingredient](https://www.dictionary.com/browse/component) and is an apt description of its [design, purpose, and structural orchestration](https://en.wikipedia.org/wiki/Component-based_software_engineering).
 
-What is Cydran's elevator pitch?
+Why would I even want to use Cydran?
 > If you want to eliminate complexities without limiting your ability to be complex, the building-block open-standards structure of Cydran might be for you.  If you're looking for an Angular, React, or Vué alternative then Cydran is definitely worth looking at.
 
 How did Cydran's existence even come about?
