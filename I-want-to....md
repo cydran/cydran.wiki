@@ -1,3 +1,1 @@
-* activity 1
-* activity 2
-* activity 3
+* Topics under development
