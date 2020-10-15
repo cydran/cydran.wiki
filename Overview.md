@@ -2,7 +2,7 @@
 An unobtrusive Javascript presentation framework.
 
 ## Heads-Up
-<img src="./img/recipie.svg" width="18" style="background-color: #fff"> A "recipie" icon indicates a link to more expansive or recipie-based approaches to various Cydran principles or concepts.  Code examples in this documentation are based in <a href="https://www.typescriptlang.org" target="_new">Typescript</a> and pure Javascript - version <a href="https://en.wikipedia.org/wiki/ECMAScript#5th_Edition" target="_new">ES5</a> or more current.  There are uses of terminology common to web development - such as DOM (document object model) - included in this documentation and is assumed to be understood.  Such term definitions not explictly defined are easility available from many online/public sources.
+> <img src="./img/recipie.svg" width="18" style="background-color: #fff"> A "recipie" icon indicates a link to more expansive or recipie-based approaches to various Cydran principles or concepts.  Code examples in this documentation are based in <a href="https://www.typescriptlang.org" target="_new">Typescript</a> and pure Javascript - version <a href="https://en.wikipedia.org/wiki/ECMAScript#5th_Edition" target="_new">ES5</a> or more current.  There are uses of terminology common to web development - such as DOM (document object model) - included in this documentation and is assumed to be understood.  Such term definitions not explictly defined are easility available from many online/public sources.
 
 ## Introduction
 > Cydran is a Mvvm-style component library for simple or complex web applications run in client-side browsers.  It is not a server API; rather as indicated, a presentation framework. The Cydran API is delineated into a few high-level concepts supporting various areas of application functionality:
@@ -55,7 +55,9 @@ An unobtrusive Javascript presentation framework.
 
 	stage.start();
 	```
-* <a id="concept-module"></a>***``Module``*** - a first class citizen of the Cydran ecosystem defining a grouping of related objects/code providing "black box" boundary use for the provision and use of services and [components](#concept-component) within Cydran.  The purpose of a Cydran module is a formal encapsulation of things that share a common scope for messaging and service locator discovery at runtime, such as components and services.  While there is no requirement in simpler applications to introduce multiple separate modules, it can be useful for more advanced cases of complex functionality. It is not necessary to expose all the internals contained within a given module to other modules.  Only components and services that must be exposed need be while addtional functionality may remain private, unshared, and non-visible. <span style="font-weight: bold; color: red;">IMPORTANT NOTE: A Cydran module is a separate and distinct concept from that of a Javascript module.</span> A Cydran module is established/defined as follows:
+* <a id="concept-module"></a>***``Module``*** - a first class citizen of the Cydran ecosystem defining a grouping of related objects/code providing "black box" boundary use for the provision and use of services and [components](#concept-component) within Cydran.  The purpose of a Cydran module is a formal encapsulation of things that share a common scope for messaging and service locator discovery at runtime, such as components and services.  While there is no requirement in simpler applications to introduce multiple separate modules, it can be useful for more advanced cases of complex functionality. It is not necessary to expose all the internals contained within a given module to other modules.  Only components and services that must be exposed need be while addtional functionality may remain private, unshared, and non-visible.
+
+	<span style="font-weight: bold; color: red;">***IMPORTANT NOTE:*** A Cydran module is a separate and distinct concept from that of a Javascript module.</span> A Cydran module is established/defined as follows:
 
 	```typescript
 	const module: Module = builder.getModule("<namespace>");
@@ -161,7 +163,7 @@ An unobtrusive Javascript presentation framework.
 	// within template
 	[[ lower(v().attributeY) ]] == abcde
 	```
-* <a id="concept-model"></a>***``Model``*** - A programatic representation of a Cydran [component](#concept-component).  Access to the [model](#exp-model) is granted through [template markup](#concept-markup), fully qualified/valid [expressions](#exp), and by the ``this`` keyword in a [programmatic](#concept-component-ex1) context.
+* <a id="concept-model"></a>***``Model``*** - A programatic representation of a Cydran [component](#concept-component).  Access to the [model](#exp-model) is granted through [template markup](#concept-markup), fully qualified/valid [expressions](#exp), and by the ``this`` - also known as the [``m()``](#exp-model) functional alias in a template - keyword in a [programmatic](#concept-component-ex1) context.
 
 * <a id="concept-mvvm"></a>***[``Mvvm``](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel)*** - abstracted base model functional implementation for Cydran.  Mvvm instances are assigned to each [binding representation ](#concept-markup)in Cydran templates.  No direct/programatic access is allowed.
 
@@ -339,7 +341,7 @@ An unobtrusive Javascript presentation framework.
 		import { Ids } from "cydran";
 		const stage:Stage = this.get<Stage>(Ids.STAGE);
 		```
-## <a id="concept-prefix"></a>Cydran Prefix/Namespace]
+## <a id="concept-prefix"></a>Cydran Prefix/Namespace
 
 ```text
 The default namespace declaration in Cydran based HTML templates is "c:".
@@ -493,7 +495,7 @@ There exist 4 primary types of attributes:
 	```html
 	<input type="text" pfx:force-focus="m().focusForced">
 	```
-* <a id="exp-model"></a>***``pfx:model``*** - Binding representation of the model to the presentation.  Any modification of the value representation of the input type will be propagated to the model and visa versa.  Representations with more than one possible value, such as a multi-select list, should be represented as an Array object.  (See [``pfx:each``](#exp-each) and [``item``](#exp-value))
+* <a id="exp-model"></a>***``pfx:model``*** - Binding representation of the model to the presentation.  Any modification of the value representation of the input type will be propagated to the model and visa versa.  Representations with more than one possible value, such as a multi-select list, should be represented as an Array object.  (See [``pfx:each``](#exp-each) and [``v()``](#exp-value-alias))
 
 	```html
 	<input type="text" pfx:model="m().post.title" />
@@ -592,14 +594,14 @@ There exist 4 primary types of attributes:
 An expression in Cydran is any valid Javascript expression that results in a value, object field reference, or functional invocation. <span style="color: red;">The Javascript ``strict`` keyword is universally utilized and enforced.</span>  Cydran expressions are used in specific [element mediators](#concept-elemmed) and within [curly brace](#exp-dynamic-anonymous) and [box bracket](#exp-onetime-anonymous) contexts.
 
 ### <a id="exp-core"></a>[Core Cydran Functional Expressions](#concept-markup)
-* <a id="exp-model"></a>``m()`` - reference to the defined members and functions/methods of the instantiated Cydran component model.
+* <a id="exp-model-alias"></a>``m()`` - reference to the defined members and functions/methods of the instantiated Cydran component model.
 
 	```html
 	<input type="text"
 		pfx:onblur="m().doWork()"
 		pfx:model="m().variable"></input>
 	```
-* <a id="exp-value"></a>``v()`` - reference to the model array item within a [repeating or "each"](#exp-each) context or defined Cydran [region](#tag-script) with an assigned component
+* <a id="exp-value-alias"></a>``v()`` - reference to the model array item within a [repeating or "each"](#exp-each) context or defined Cydran [region](#tag-script) with an assigned component
 
 	```html
 	<option value="{{v().id}}">{{v().title}}</option>
