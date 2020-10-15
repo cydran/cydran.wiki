@@ -55,7 +55,7 @@ An unobtrusive Javascript presentation framework.
 
 	stage.start();
 	```
-* <a id="concept-module"></a>***``Module``*** - a grouping of related objects/code providing "black box" boundary use in the provision and use of services and [components](#concept-component) within Cydran.  A Cydran module is defined as follows:
+* <a id="concept-module"></a>***``Module``*** - a first class citizen of the Cydran ecosystem defining a grouping of related objects/code providing "black box" boundary use for the provision and use of services and [components](#concept-component) within Cydran.  The purpose of a Cydran module is a formal encapsulation of things that share a common scope for messaging and service locator discovery at runtime, such as components and services.  While there is no requirement in simpler applications to introduce multiple separate modules, it can be useful for more advanced cases of complex functionality. It is not necessary to expose all the internals contained within a given module to other modules.  Only components and services that must be exposed need be while addtional functionality may remain private, unshared, and non-visible. <span style="font-weight: bold; color: red;">IMPORTANT NOTE: A Cydran module is a separate and distinct concept from that of a Javascript module.</span> A Cydran module is established/defined as follows:
 
 	```typescript
 	const module: Module = builder.getModule("<namespace>");
@@ -141,6 +141,7 @@ An unobtrusive Javascript presentation framework.
 		.withDebugLogging()
 		// capability reference
 		.withCapability(scopeItemCapability)
+		.withCapability(someCustomModuleReference)
 		// more yada yada yada
 		.build()
 		.start();
